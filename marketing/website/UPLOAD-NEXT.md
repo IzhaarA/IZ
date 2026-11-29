@@ -34,7 +34,9 @@ LIVE since 25 Nov 2026 (deploy 6b06a48fb33a5d4a3e8a3e10): PAXI big bag (R125) wh
 LIVE since 27 Nov 2026: Matlama Black/Scarlet + Maroon/Light Grey sold out (patch-soldout.py).
 
 SCHEDULED 1 DEC 2026 00:10 (trigger trig_01WqmyzM4PoHnHfajZPVga8d): run make-seo-pages.py public in the deploy folder (sale drops itself after the end date; home title/description sale wording now removed too) and upload. The shop's own sale code (banner, prices, gift, home section, deals) switches off by itself at midnight.
-Later full rebuilds: leave out patch-promo.py / patch-gift.py / patch-bfhome.py so Google pages and feed show normal prices.
+Later full rebuilds: keep patch-promo.py + patch-gift.py + patch-offers.py (free gift over R1,000 continues after the sale; the sale part switches itself off by date); patch-bfhome.py is harmless (hides itself after the sale) but can be left out.
+
+WAITING (in the deploy folder, goes up with the 1 Dec upload): free gift over R1,000 continues after Black Friday; top bar shows 'Free gift on orders over R1,000' (patch-offers.py). so Google pages and feed show normal prices.
 
 Last upload: 18 Nov 2026 (deploy 6afd8a1933f212664ab55726): gift box layout fix on laptops.
 Before that: 17 Nov 2026 (deploy 6afc716a934ea492532a1f1f): free gift choice with photos (patch-gift.py), clearer sale totals, sale prices on Google pages/feed/llms.txt.
@@ -77,5 +79,5 @@ Before that: 20 Oct 2026 — 17 new products, 7 replacement photos, Beverly remo
 patch-payfast.py, patch-checkout.py, patch-price-changes.py, patch-prices.py, patch-soldout.py, patch-shawlphotos.py,
 patch-chenille.py, patch-shipping.py, patch-courier-rates.py, patch-remove-products.py,
 `patch-new-products.py <index> new-products`, patch-catalogue-edits.py, patch-prices.py,
-then patch-home.py, patch-nav.py, patch-track.py, patch-gtag.py, patch-promo.py + patch-gift.py + patch-bfhome.py (Black Friday only, until 30 Nov 2026; make-seo-pages.py then shows sale prices to Google. RE-UPLOAD ON 1 DEC without them so Google pages show normal prices), then patch-basket.py, patch-images.py, patch-paxi.py, patch-sitename.py, patch-paidflag.py and patch-modalpic.py (always, after patch-gift if used), then download photos (all images/ and thumbs/ the page uses), then patch-czphotos.py (real Czech pack photos, needs images/ + thumbs/),
+then patch-home.py, patch-nav.py, patch-track.py, patch-gtag.py, patch-promo.py + patch-gift.py + patch-bfhome.py (Black Friday only, until 30 Nov 2026; make-seo-pages.py then shows sale prices to Google. RE-UPLOAD ON 1 DEC without them so Google pages show normal prices), then patch-basket.py, patch-images.py, patch-paxi.py, patch-sitename.py, patch-paidflag.py, patch-modalpic.py and patch-offers.py (always; patch-offers needs patch-promo + patch-gift, which now stay in for the ongoing free gift, after patch-gift if used), then download photos (all images/ and thumbs/ the page uses), then patch-czphotos.py (real Czech pack photos, needs images/ + thumbs/),
 then `make-shawl-thumbs.py public`, then `make-seo-pages.py public`.
