@@ -33,7 +33,8 @@ LIVE since 25 Nov 2026 (deploy 6b06a48fb33a5d4a3e8a3e10): PAXI big bag (R125) wh
 
 LIVE since 27 Nov 2026: Matlama Black/Scarlet + Maroon/Light Grey sold out (patch-soldout.py).
 
-TO DO 1 DEC 2026: rebuild and upload WITHOUT patch-promo.py / patch-gift.py / patch-bfhome.py so Google pages and feed show normal prices.
+SCHEDULED 1 DEC 2026 00:10 (trigger trig_01WqmyzM4PoHnHfajZPVga8d): run make-seo-pages.py public in the deploy folder (sale drops itself after the end date; home title/description sale wording now removed too) and upload. The shop's own sale code (banner, prices, gift, home section, deals) switches off by itself at midnight.
+Later full rebuilds: leave out patch-promo.py / patch-gift.py / patch-bfhome.py so Google pages and feed show normal prices.
 
 Last upload: 18 Nov 2026 (deploy 6afd8a1933f212664ab55726): gift box layout fix on laptops.
 Before that: 17 Nov 2026 (deploy 6afc716a934ea492532a1f1f): free gift choice with photos (patch-gift.py), clearer sale totals, sale prices on Google pages/feed/llms.txt.

@@ -356,4 +356,9 @@ if SALE and 'Black Friday online sale' not in h:
     h2 = re.sub(r'(<meta property="og:description" content=")', lambda m: m.group(1) + html.escape(SALE_TXT) + ' ', h2, count=1)
     h2 = h2.replace('<title>Makkie Wholesalers |', '<title>Black Friday Sale | Makkie Wholesalers |', 1)
     if h2 != h: h = h2; open(os.path.join(PUB, 'index.html'), 'w', encoding='utf-8').write(h)
+# ---------- after the sale: take the sale wording back out of the home page title and descriptions ----------
+if not SALE and 'Black Friday online sale' in h:
+    h2 = re.sub(r'Black Friday online sale until \d+ \w+: prices cut on almost everything, plus a free gift on orders over R[\d,]+\. ', '', h)
+    h2 = h2.replace('<title>Black Friday Sale | Makkie Wholesalers |', '<title>Makkie Wholesalers |', 1)
+    if h2 != h: h = h2; open(os.path.join(PUB, 'index.html'), 'w', encoding='utf-8').write(h)
 print(f'{len(P)} product pages, {len(cats)} category pages, {len(urls)} sitemap URLs, {len(items)} feed items')
