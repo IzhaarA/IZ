@@ -39,6 +39,7 @@ Later full rebuilds: keep patch-promo.py + patch-gift.py + patch-offers.py (free
 WAITING (in the deploy folder, goes up with the 1 Dec upload): free gift over R1,000 continues after Black Friday; top bar shows 'Free gift on orders over R1,000' (patch-offers.py). so Google pages and feed show normal prices.
 
 Last upload: 18 Nov 2026 (deploy 6afd8a1933f212664ab55726): gift box layout fix on laptops.
+Before that: 1 Dec 2026 00:10 (deploy 6b0df4b9a4caada24e557737): Black Friday ended (make-seo-pages: normal prices, no sale_price, title without Black Friday), patch-delivery-prices --band1 (PAXI R75/R140, courier from R150), Czech 47112 and 33070 8/0 loose sold out, free gift over R1,000 continues.
 Before that: 30 Nov 2026 (deploy 6b0da9546450869582689c97): live Courier Guy price at checkout (/api/courier-quote, key in Netlify env TCG_API_KEY, api.portal.thecourierguy.co.za, +10%, never below COURIER_MIN); patch-delivery-prices.py in (PAXI R75/R140 + courier min R150 switch on by date 1 Dec). Later rebuilds: run patch-delivery-prices.py and patch-livecourier.py after patch-paxi.py.
 Before that: 30 Nov 2026 (deploy 6b0d40364c4e3ec631eb6a3b): Czech 46112 sold out (loose too); patch-offers in (no visible change until the sale ends). End-of-sale upload still due 1 Dec 00:10.
 Before that: 17 Nov 2026 (deploy 6afc716a934ea492532a1f1f): free gift choice with photos (patch-gift.py), clearer sale totals, sale prices on Google pages/feed/llms.txt.
