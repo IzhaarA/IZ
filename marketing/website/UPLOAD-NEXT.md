@@ -39,6 +39,7 @@ Later full rebuilds: keep patch-promo.py + patch-gift.py + patch-offers.py (free
 WAITING (in the deploy folder, goes up with the 1 Dec upload): free gift over R1,000 continues after Black Friday; top bar shows 'Free gift on orders over R1,000' (patch-offers.py). so Google pages and feed show normal prices.
 
 Last upload: 18 Nov 2026 (deploy 6afd8a1933f212664ab55726): gift box layout fix on laptops.
+Before that: 30 Nov 2026 (deploy 6b0d40364c4e3ec631eb6a3b): Czech 46112 sold out (loose too); patch-offers in (no visible change until the sale ends). End-of-sale upload still due 1 Dec 00:10.
 Before that: 17 Nov 2026 (deploy 6afc716a934ea492532a1f1f): free gift choice with photos (patch-gift.py), clearer sale totals, sale prices on Google pages/feed/llms.txt.
 Before that: 17 Nov 2026 (deploy 6afc6ad966932895503e4b29): BLACK FRIDAY SALE (patch-promo.py): 7% off (5% on SHW-002, TRB-005,
 MNK-003, MNK-005, CHS-001; none on steeltrunks, brass bells, 100m ziela), crossed-out prices + Save, free gift over R1,000, banner.
