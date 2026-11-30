@@ -1,0 +1,42 @@
+// Live courier price from The Courier Guy (Shiplogic rates API) + 10% markup, rounded up to the rand.
+// POST {street, suburb, city, code, province?, kg, value?}  ->  {price, service, eta}  (price includes VAT)
+// The API key lives in the Netlify environment variable TCG_API_KEY (secret), never in the page.
+const SHOP = { type: "business", company: "Makkie Wholesalers", street_address: "Shop D4, Pretoria Oriental Complex, 7th Street",
+  local_area: "Marabastad", city: "Pretoria", zone: "Gauteng", country: "ZA", code: "0002" };
+const MARKUP = 1.10;
+
+export default async (req) => {
+  if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
+  const key = process.env.TCG_API_KEY;
+  if (!key) return Response.json({ error: "not configured" }, { status: 503 });
+  let b; try { b = await req.json(); } catch { return Response.json({ error: "bad request" }, { status: 400 }); }
+  const s = (v, n = 120) => String(v ?? "").trim().slice(0, n);
+  const street = s(b.street), suburb = s(b.suburb), city = s(b.city), code = s(b.code, 10), kg = Math.min(200, Math.max(0.1, Number(b.kg) || 1));
+  if (!street || !city || !/^\d{4}$/.test(code)) return Response.json({ error: "address incomplete" }, { status: 400 });
+  // one parcel; size grows with weight (a rough box) so volumetric weight stays close to the real weight
+  const side = Math.round(Math.max(20, Math.min(60, 20 * Math.cbrt(kg / 2))));
+  const body = {
+    collection_address: SHOP,
+    delivery_address: { type: "residential", street_address: street, local_area: suburb || city, city, zone: s(b.province, 40) || undefined, country: "ZA", code },
+    parcels: [{ submitted_length_cm: side, submitted_width_cm: side, submitted_height_cm: side, submitted_weight_kg: kg }],
+    declared_value: Math.max(0, Math.min(100000, Number(b.value) || 0)),
+  };
+  let r, j;
+  try {
+    r = await fetch("https://api.shiplogic.com/v2/rates", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + key }, body: JSON.stringify(body), signal: AbortSignal.timeout(12000) });
+    const t = await r.text();
+    try { j = JSON.parse(t); } catch { return Response.json({ error: "courier unavailable", status: r.status, detail: t.slice(0, 300) }, { status: 502 }); }
+  } catch (e) { return Response.json({ error: "courier unavailable", detail: String(e).slice(0, 200) }, { status: 502 }); }
+  const rates = (j && j.rates) || [];
+  if (!r.ok || !rates.length) return Response.json({ error: "no rate", status: r.status, detail: j }, { status: 502 });
+  // cheapest service (normally Economy)
+  const best = rates.filter(x => x && x.rate > 0).sort((a, b) => a.rate - b.rate)[0];
+  if (!best) return Response.json({ error: "no rate" }, { status: 502 });
+  const sl = best.service_level || {};
+  const out = { price: Math.ceil(best.rate * MARKUP - 1e-9), service: sl.name || sl.code || "Courier", eta: sl.delivery_date_to || null };
+  if (new URL(req.url).searchParams.get("debug") === "1")   /* TESTING ONLY: remove before the checkout goes live */
+    out.debug = { courier: best.rate, rates: rates.map(x => ({ code: x.service_level && x.service_level.code, rate: x.rate, surcharges: x.surcharges, extras: x.extras })) };
+  return Response.json(out);
+};
+
+export const config = { path: "/api/courier-quote" };
