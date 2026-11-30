@@ -21,6 +21,7 @@ SOLD_OUT = [
     "CZ-38220",                               # Opaque Teal Sfinx (all)
     "CZ-46112",                               # Shell Yellow/Brown Luster (all; loose sold out 1 Dec 2026)
     "CZ-47185",                               # Shell Yellow/White Luster (all)
+    "CZ-47112",                               # Shell Yellow Luster (all, 30 Nov 2026)
     "CZ-49102-8/0-S", "CZ-49102-11/0-S",      # Hematite strung (8/0 and 11/0)
     # CZ-53250 Opaque Bright Green loose 3/0, 5/0, 8/0: back in stock 23 Nov 2026
     "CZ-53410-8/0-L",                         # Opaque Light Green 8/0 loose
