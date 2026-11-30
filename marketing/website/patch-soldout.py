@@ -18,6 +18,7 @@ SOLD_OUT = [
     "CZ-23040-8/0-S",                         # Opaque Dark Violet 8/0 strung
     "CZ-28020-8/0-S",                         # Opaque Violet Sfinx 8/0 strung (9 Nov 2026)
     "CZ-33060-1/0-L",                         # Opaque Royal Blue 1/0 loose
+    "CZ-33070-8/0-L",                         # Opaque Dark Blue 8/0 loose (30 Nov 2026; strung in stock)
     "CZ-38220",                               # Opaque Teal Sfinx (all)
     "CZ-46112",                               # Shell Yellow/Brown Luster (all; loose sold out 1 Dec 2026)
     "CZ-47185",                               # Shell Yellow/White Luster (all)
