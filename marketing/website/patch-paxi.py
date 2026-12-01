@@ -12,7 +12,7 @@ for old, new in [("const PAXI_EXCLUDE = ['Steeltrunks', 'Mink Blankets', 'Mirror
                  ("(no trunks, mink boxes or mirrors)", "(no trunks or mink boxes)"),
                  ("if (rem > 5) { bags++; cost += 125; } else if (rem > 0) { bags++; cost += 65; }",
                   "const blanket = ls.some(l => /Blanket|Rugs/.test(String(l.p.category)));   // blankets need the big PAXI bag\n  if (rem > 5 || (rem > 0 && blanket)) { bags++; cost += 125; } else if (rem > 0) { bags++; cost += 65; }"),
-                 ("function shipKg(p) {\n", "const SHIP_KG_ID = {'MIR-001': 0.05, 'MIR-002': 0.1, 'MIR-003': 0.15, 'MIR-004': 0.2, 'SKA-002': 0.085};   // per item, packed\nfunction shipKg(p) {\n  if (SHIP_KG_ID[p.id] != null) return SHIP_KG_ID[p.id];\n")]:
+                 ("function shipKg(p) {\n", "const SHIP_KG_ID = {'MIR-001': 0.05, 'MIR-002': 0.1, 'MIR-003': 0.15, 'MIR-004': 0.2, 'SKA-002': 0.1};   // per item, packed\nfunction shipKg(p) {\n  if (SHIP_KG_ID[p.id] != null) return SHIP_KG_ID[p.id];\n")]:
     if s.count(old) != 1: raise SystemExit('pattern not found: ' + old)
     s = s.replace(old, new)
 open(P, 'w', encoding='utf-8').write(s)
