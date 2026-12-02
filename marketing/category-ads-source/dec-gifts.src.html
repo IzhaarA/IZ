@@ -1,0 +1,124 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../homepage-mockups/fonts/fonts.css">
+<!-- "Festive gift guide" TikTok (Dec 2026): gifts unwrapped one by one. Products and prices come from make_dec.py. -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#16543F 0%,#0B2E23 70%);color:#FBF1E1;font-family:Archivo,Arial,sans-serif;position:relative}
+.a{position:absolute}.sc{position:absolute;inset:0;opacity:0}.ctr{left:0;width:100%;text-align:center}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}.gold{color:#E8B95A}
+#frame{position:absolute;inset:34px;border:3px solid rgba(232,185,90,.6);border-radius:30px;z-index:9}
+#frame2{position:absolute;inset:50px;border:1.5px solid rgba(232,185,90,.35);border-radius:22px;z-index:9}
+#snow{position:absolute;inset:0;overflow:hidden;z-index:1}
+#snow i{position:absolute;border-radius:50%;background:#E8B95A}
+.orn{display:inline-block;width:320px;height:3px;background:linear-gradient(90deg,transparent,#E8B95A,transparent)}
+.chip{display:inline-block;font-weight:800;font-size:38px;letter-spacing:4px;padding:16px 34px;border-radius:999px;background:#E8B95A;color:#0B2E23}
+/* intro */
+#i1{top:330px;font-weight:700;font-size:46px;letter-spacing:16px}
+#i2{top:420px;font-style:italic;font-weight:600;font-size:196px;line-height:.9}
+#i3{top:930px}
+#i4{top:990px;font-weight:600;font-size:84px;line-height:1.05}
+#i5{top:1230px;font-weight:700;font-size:38px;letter-spacing:6px}
+#i6{top:1330px}
+#box0{left:400px;top:1440px;width:280px;height:250px}
+/* item */
+#num{top:80px;font-weight:700;font-size:34px;letter-spacing:8px;color:#E8B95A;z-index:10}
+#card{left:140px;top:170px;width:800px;height:980px;border-radius:34px;overflow:hidden;background:#FBF1E1;border:6px solid #E8B95A;box-shadow:0 30px 70px rgba(0,0,0,.45);z-index:2}
+#cardi{position:absolute;inset:0;background-repeat:no-repeat;background-color:#fff}
+.wrap{position:absolute;top:0;bottom:0;width:50%;background-color:#B3122E;background-image:radial-gradient(#E8B95A 4px,transparent 5px),radial-gradient(rgba(255,255,255,.18) 3px,transparent 4px);background-size:60px 60px,60px 60px;background-position:0 0,30px 30px;z-index:3}
+#wl{left:0;border-right:2px solid rgba(0,0,0,.2)}#wr{right:0}
+#rib1{position:absolute;left:50%;top:0;bottom:0;width:70px;margin-left:-35px;background:#E8B95A;z-index:4;box-shadow:0 0 12px rgba(0,0,0,.3)}
+#rib2{position:absolute;top:50%;left:0;right:0;height:70px;margin-top:-35px;background:#E8B95A;z-index:4;box-shadow:0 0 12px rgba(0,0,0,.3)}
+#bow{position:absolute;left:50%;top:50%;width:230px;height:150px;margin:-75px 0 0 -115px;z-index:5;font-size:150px;line-height:150px;text-align:center}
+#who{top:1190px;font-style:italic;font-weight:600;font-size:100px;line-height:1;z-index:3}
+#nm{top:1320px;font-weight:800;font-size:68px;letter-spacing:5px;white-space:nowrap;z-index:3}
+#sb{top:1412px;font-weight:600;font-size:34px;letter-spacing:5px;opacity:.75;z-index:3}
+#pr{top:1480px;font-size:130px;font-weight:900;color:#E8B95A;letter-spacing:-2px;z-index:3}
+/* free gift */
+#f1{top:200px;font-style:italic;font-weight:600;font-size:120px;line-height:1}
+#f2{top:350px;font-weight:800;font-size:64px}
+#f2 b{color:#E8B95A}
+#fg{left:90px;top:520px;width:900px;display:flex;gap:60px;justify-content:center}
+.fi{width:320px;text-align:center;font-weight:700;font-size:34px;line-height:1.15}
+.fi i{display:block;width:320px;height:380px;border-radius:24px;background:#fff center/contain no-repeat;border:5px solid #E8B95A;margin-bottom:18px}
+#f3{top:1040px;font-weight:700;font-size:44px;line-height:1.3}
+#f4{top:1240px}
+#confb{position:absolute;inset:0;z-index:8;pointer-events:none}
+.conf{position:absolute;width:20px;height:12px;border-radius:3px}
+/* end */
+#e_url{display:inline-block;background:#E8B95A;color:#0B2E23;font-weight:900;font-size:100px;padding:22px 64px;border-radius:90px;letter-spacing:-2px}
+</style></head><body>
+<div id="snow"></div><div id="frame"></div><div id="frame2"></div>
+<div class="sc" id="s1">
+  <div class="a ctr gold" id="i1">THE MAKKIE</div>
+  <div class="a ctr serif" id="i2">Festive<br><span class="gold">Gift Guide</span></div>
+  <div class="a ctr" id="i3"><span class="orn"></span></div>
+  <div class="a ctr serif" id="i4">Something for<br><i class="gold">everyone</i> this December</div>
+  <div class="a ctr" id="i5">BLANKETS · SHAWLS · HATS · MORE</div>
+  <div class="a ctr" id="i6"><span class="chip">🎁 7 GIFT IDEAS</span></div>
+</div>
+<div class="sc" id="s2">
+  <div class="a ctr" id="num"></div>
+  <div class="a" id="card"><div id="cardi"></div><div class="wrap" id="wl"></div><div class="wrap" id="wr"></div><div id="rib1"></div><div id="rib2"></div><div id="bow">🎀</div></div>
+  <div class="a ctr serif gold" id="who"></div>
+  <div class="a ctr" id="nm"></div>
+  <div class="a ctr" id="sb"></div>
+  <div class="a ctr" id="pr"></div>
+  <div class="a ctr" id="ft" style="top:1700px;font-weight:700;font-size:36px;letter-spacing:3px;opacity:.7">makkies.co.za · 🎁 free gift over R1,000</div>
+</div>
+<div class="sc" id="s3">
+  <div class="a ctr serif gold" id="f1">Plus a free gift</div>
+  <div class="a ctr" id="f2">on orders over <b>R1,000</b></div>
+  <div class="a" id="fg"></div>
+  <div class="a ctr" id="f3">Choose one with your order.<br><span style="opacity:.75;font-size:38px">Online at makkies.co.za or on WhatsApp</span></div>
+  <div class="a ctr" id="f4"><span class="chip" style="font-size:44px">SHOP EARLY FOR DECEMBER</span></div>
+  <div id="confb"></div>
+</div>
+<div class="sc" id="s4">
+  <img class="a" id="e_logo" src="img/mw_oval.png" style="left:340px;top:250px;width:400px">
+  <div class="a ctr serif" id="e_t" style="top:640px;font-style:italic;font-weight:600;font-size:140px;line-height:.95">Gifts for the<br><span class="gold">whole family</span></div>
+  <div class="a ctr" id="e_u" style="top:1000px"><span id="e_url">makkies.co.za</span></div>
+  <div class="a ctr" id="e_g" style="top:1200px;font-weight:800;font-size:46px">🎁 Free gift on orders over R1,000</div>
+  <div class="a ctr" id="e_d" style="top:1290px;font-weight:600;font-size:40px;opacity:.8">Delivery across South Africa · Card, EFT, SnapScan</div>
+  <div class="a ctr" id="e_w" style="top:1390px;font-weight:800;font-size:50px"><span style="color:#25D366">●</span> WhatsApp 072 323 5469</div>
+</div>
+<script src="trio.js"></script>
+<script>
+const C = /*CFG*/{};
+const P = C.P, PER = 2.2;
+const T = scenes([['s1', 3.0], ['s2', P.length * PER], ['s3', 3.8], ['s4', 4]]); window.DURATION = T.end;
+preload(P.map(p => p.img).concat(C.G.map(g => g.img)));
+for (let k = 0; k < 46; k++) $('snow').insertAdjacentHTML('beforeend', `<i style="width:${4 + rnd(k) * 9}px;height:${4 + rnd(k) * 9}px;opacity:${.25 + rnd(k + 2) * .45}"></i>`);
+C.G.forEach(g => $('fg').insertAdjacentHTML('beforeend', `<div class="fi"><i style="background-image:url(${img(g.img)})"></i>${g.n}</div>`));
+makeConf($('confb'), 70, ['#E8B95A', '#B3122E', '#FBF1E1', '#2FA36B']);
+window.render = function (t) {
+  const [cur, lt] = show(T, t);
+  [...$('snow').children].forEach((el, k) => { const sp = 60 + rnd(k + 4) * 90; el.style.left = ((rnd(k + 1) * 1080 + 30 * Math.sin(t * .8 + k)) % 1080) + 'px'; el.style.top = ((rnd(k + 7) * 1920 + t * sp) % 1960 - 20) + 'px'; });
+  if (cur === 's1') { rise($('i1'), lt, .1, .4, 30); const k = eo((lt - .3) / .7); $('i2').style.opacity = k; $('i2').style.transform = `scale(${1.15 - .15 * k})`;
+    $('i3').style.opacity = 1; $('i3').firstChild.style.transform = `scaleX(${eo((lt - .9) / .5)})`; rise($('i4'), lt, 1.05, .45, 40); rise($('i5'), lt, 1.4, .4, 30); pop($('i6'), lt, 1.75, .4, .5); }
+  if (cur === 's2') {
+    const i = Math.min(P.length - 1, Math.floor(lt / PER)), p = P[i], li = lt - i * PER, c = $('cardi');
+    if (c.dataset.i !== String(i)) { c.dataset.i = i; c.style.backgroundImage = `url(${img(p.img)})`; c.style.backgroundSize = p.mode === 'contain' ? 'contain' : 'cover';
+      c.style.backgroundPosition = p.pos; $('who').textContent = p.who; $('nm').textContent = p.n; $('sb').textContent = p.s; $('pr').textContent = p.now; fit($('nm'), 900, 68, 44);
+      $('num').textContent = `GIFT ${i + 1} OF ${P.length}`; }
+    const inn = bk(li / .4), out = cl((li - (PER - .22)) / .22);
+    $('card').style.opacity = cl(li / .12) * (1 - out); $('card').style.transform = `scale(${.6 + .4 * inn}) rotate(${(1 - inn) * (i % 2 ? 8 : -8)}deg)`;
+    const op = eio((li - .45) / .45);   // unwrap: ribbon pops, paper slides away
+    $('rib1').style.opacity = $('rib2').style.opacity = $('bow').style.opacity = 1 - cl((li - .38) / .12);
+    $('bow').style.transform = `scale(${1 + .15 * Math.sin(li * 10) * (li < .38)}) translateY(${-cl((li - .38) / .15) * 200}px)`;
+    $('wl').style.transform = `translateX(${-op * 140}%) rotate(${-op * 14}deg)`; $('wr').style.transform = `translateX(${op * 140}%) rotate(${op * 14}deg)`; $('wl').style.opacity = $('wr').style.opacity = op > .97 ? 0 : 1;
+    c.style.transform = `scale(${1.12 - .1 * cl((li - .5) / (PER - .5))})`;
+    [['who', .8], ['nm', .95], ['sb', 1.05], ['pr', 1.15]].forEach(([id, d]) => { rise($(id), li, d, .3, 30); $(id).style.opacity *= 1 - out; });
+    if (li > 1.15) $('pr').style.transform = `scale(${1 + .05 * Math.pow(Math.sin(Math.PI * cl((li - 1.3) / .4)), 2)})`;
+  }
+  if (cur === 's3') {
+    rise($('f1'), lt, .05, .4, 30); pop($('f2'), lt, .3, .35, .6);
+    [...$("fg").children].forEach((el, j) => pop(el, lt, .6 + j * .18, .35, .3, (j - .5) * 6));
+    rise($('f3'), lt, 1.3, .35, 30); pop($('f4'), lt, 1.6, .35, .5); conf($('confb'), lt - .55, 540, 650);
+  }
+  if (cur === 's4') {
+    pop($('e_logo'), lt, .05, .45, .3); rise($('e_t'), lt, .3, .45, 40); pop($('e_u'), lt, .6, .35, .4);
+    if (lt > 1) $('e_u').style.transform = `scale(${1 + .06 * Math.pow(Math.sin(Math.PI * (lt - 1) / .7), 2)})`;
+    rise($('e_g'), lt, .9, .3, 40); rise($('e_d'), lt, 1.05, .3, 40); rise($('e_w'), lt, 1.2, .3, 40);
+  }
+};
+render(0);
+</script></body></html>
