@@ -402,3 +402,17 @@ Buying for a group or your shop? Ask us for wholesale prices.
 8mm oval plastic beads, 250g packets, R55 🌈 11 colours in stock. Which one is yours? 👇 Shop at makkies.co.za or WhatsApp 072 323 5469 🚚 We deliver across SA
 
 #plasticbeads #beadwork #beads #pretoria #southafrica
+
+## December 2026 videos (normal prices, after Black Friday)
+
+### makkies-dec-under100-tiktok.mp4
+10 things under R100 at Makkie Wholesalers 💛 Kangas R35, wool R20, cowrie shells R50, plain berets R85 and more. No minimum order. Shop at makkies.co.za or WhatsApp 072 323 5469. PAXI from R75, courier from R150.
+#makkiewholesalers #pretoria #under100 #beads #southafrica
+
+### makkies-dec-gifts-tiktok.mp4
+Your festive gift guide 🎁 Mink blankets, Basotho blankets, wedding shawls, lamberets and more. Free gift on orders over R1,000. Shop early for December at makkies.co.za.
+#giftideas #december #basothoblanket #makkiewholesalers #pretoria
+
+### makkies-dec-tradition-tiktok.mp4
+One shop. Every tradition. Basotho, Ndebele and Xhosa blankets, church berets, Czech beads and kangas, all under one roof in Marabastad, Pretoria. Delivery across South Africa: makkies.co.za
+#makkiewholesalers #basotho #ndebele #xhosa #pretoria
