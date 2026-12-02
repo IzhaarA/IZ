@@ -1,5 +1,5 @@
 # Black Friday free gift choice (Nov 2026). Run after patch-promo.py.
-# Orders of R1,000+ (during the sale) choose: 10 blanket pins, 2 flag whistles, or a beaded oval necklace (colour not chosen).
+# Orders of R1,000+ (during the sale) choose: 10 blanket pins or a beaded oval necklace (flag whistles removed 2 Dec 2026) (colour not chosen).
 # The choice is required before ordering, goes into the order message ("FREE GIFT: ...") and onto the invoice as an R0 line.
 # Usage: python3 patch-gift.py public/index.html
 import sys
@@ -18,8 +18,8 @@ def sub(old, new):
 # gift choice inside the green "free gift" box (basket and checkout)
 sub("(left <= 0 ? `<div class=\"giftrow ok\">\\ud83c\\udf81 Your order gets ${SALE.giftName}!</div>`",
     "(left <= 0 ? `<div class=\"giftrow ok\">\\ud83c\\udf81 Your order gets a free gift! <b class=\"gq\">Choose one:</b>${GIFTS.map((g, i) => `<label class=\"gopt\"><input type=\"radio\" name=\"giftpick\" value=\"${esc(g)}\" ${state.gift === g ? 'checked' : ''} onchange=\"state.gift=this.value;document.querySelectorAll('input[name=giftpick]').forEach(x=>x.checked=x.value===state.gift)\"><span class="gpic" style="background-image:url('${tn((byId[GIFT_PICS[g]] || {}).img || '')}')"></span>${esc(g)}</label>`).join('')}</div>`")
-sub("function saleRows(ls, sub, part) {", "const GIFTS = ['10 blanket pins', '2 flag whistles', 'Beaded oval necklace (colour as available)'];
-const GIFT_PICS = {'10 blanket pins': 'PIN-001', '2 flag whistles': 'WHS-001', 'Beaded oval necklace (colour as available)': 'PBN-E29'};\nfunction saleRows(ls, sub, part) {")
+sub("function saleRows(ls, sub, part) {", "const GIFTS = ['10 blanket pins', 'Beaded oval necklace (colour as available)'];
+const GIFT_PICS = {'10 blanket pins': 'PIN-001', 'Beaded oval necklace (colour as available)': 'PBN-E29'};\nfunction saleRows(ls, sub, part) {")
 # order message: say which gift
 sub("FREE GIFT: yes (Black Friday, order over R' + SALE.gift + ')'",
     "FREE GIFT: ' + (state.gift || 'not chosen') + ' (Black Friday, order over R' + SALE.gift + ')'")
