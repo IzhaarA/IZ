@@ -39,6 +39,7 @@ Later full rebuilds: keep patch-promo.py + patch-gift.py + patch-offers.py (free
 WAITING (in the deploy folder, goes up with the 1 Dec upload): free gift over R1,000 continues after Black Friday; top bar shows 'Free gift on orders over R1,000' (patch-offers.py). so Google pages and feed show normal prices.
 
 Last upload: 18 Nov 2026 (deploy 6afd8a1933f212664ab55726): gift box layout fix on laptops.
+Before that: 3 Dec 2026 (deploy 6b118f3710d673ebf14d59ff): card orders send the orders form + NEW ORDER email before PayFast (patch-cardorder-email.py).
 Before that: 3 Dec 2026 (deploy 6b1144803a5f472bb77ca27b): max 2 blankets per big PAXI bag (patch-paxi-blankets.py, after patch-delivery-prices.py on rebuilds).
 Before that: 3 Dec 2026 (deploy 6b11434188984d1ebb0dad4b): Moholobela R625.
 Before that: 3 Dec 2026 (deploy 6b11281324f94b2c44cdbc27): Seannamarena (TRB-011) sold out; church sticks 60cm+ off PAXI (patch-paxi-long.py, run after patch-paxi.py on rebuilds).
