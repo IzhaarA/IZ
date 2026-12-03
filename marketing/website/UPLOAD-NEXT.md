@@ -39,6 +39,7 @@ Later full rebuilds: keep patch-promo.py + patch-gift.py + patch-offers.py (free
 WAITING (in the deploy folder, goes up with the 1 Dec upload): free gift over R1,000 continues after Black Friday; top bar shows 'Free gift on orders over R1,000' (patch-offers.py). so Google pages and feed show normal prices.
 
 Last upload: 18 Nov 2026 (deploy 6afd8a1933f212664ab55726): gift box layout fix on laptops.
+Before that: 3 Dec 2026 (deploy 6b11434188984d1ebb0dad4b): Moholobela R625.
 Before that: 3 Dec 2026 (deploy 6b11281324f94b2c44cdbc27): Seannamarena (TRB-011) sold out; church sticks 60cm+ off PAXI (patch-paxi-long.py, run after patch-paxi.py on rebuilds).
 Before that: 2 Dec 2026 (deploy 6b101d8b81cf61fd4de49cdb): flag whistles removed as a free-gift option (patch-gift.py).
 Before that: 1 Dec 2026 (deploy 6b0ea62f8e35d8c4222e666a): order number retries the counter 4 times before the MK backup (patch-ordernoretry.py), OK Pocket Knife ships at 100g. Later rebuilds: run patch-ordernoretry.py too.
