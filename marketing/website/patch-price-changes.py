@@ -17,6 +17,8 @@ setp(["BEL-002-1", "BEL-004-1"], 60)                              # Tea bells, s
 setp(["BEL-002-2", "BEL-004-2"], 70)                              # Tea bells, medium
 setp(["BEL-002-3", "BEL-004-3"], 90)                              # Tea bells, large
 setp(["BAC-004-STD"], 40)                                         # Elastic Fishing Line 0.8mm, 100m
+# 3 Dec 2026
+setp(["TRB-020-01"], 625)                                         # Moholobela (match price list WEB)
 
 p = sys.argv[1]
 h = open(p, encoding="utf-8").read()
