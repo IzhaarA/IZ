@@ -1,5 +1,5 @@
 // Live courier price from The Courier Guy (Shiplogic rates API) + 10% markup, rounded up to the rand.
-// POST {street, suburb, city, code, province?, kg, value?}  ->  {price, service, eta}  (price includes VAT)
+// POST {street, suburb, city, code, province?, kg, value?, parcels?: [kg, kg, ...]}  (parcels: one waybill, several parcels)  ->  {price, service, eta}  (price includes VAT)
 // The API key lives in the Netlify environment variable TCG_API_KEY (secret), never in the page.
 const SHOP = { type: "business", company: "Makkie Wholesalers", street_address: "Shop D4, Pretoria Oriental Complex, 7th Street",
   local_area: "Marabastad", city: "Pretoria", zone: "GP", country: "ZA", code: "0002" };
@@ -14,12 +14,15 @@ export default async (req) => {
   const s = (v, n = 120) => String(v ?? "").trim().slice(0, n);
   const street = s(b.street), suburb = s(b.suburb), city = s(b.city), code = s(b.code, 10), kg = Math.min(200, Math.max(0.1, Number(b.kg) || 1));
   if (!street || !city || !/^\d{4}$/.test(code)) return Response.json({ error: "address incomplete" }, { status: 400 });
-  // one parcel; size grows with weight (a rough box) so volumetric weight stays close to the real weight
-  const side = Math.round(Math.max(20, Math.min(60, 20 * Math.cbrt(kg / 2))));
+  // parcels: each a rough box whose size grows with its weight (so volumetric weight stays close to the real weight).
+  // Several parcels go on ONE waybill (e.g. each blanket packed on its own). Without "parcels", one parcel of kg.
+  const box = w => { w = Math.min(200, Math.max(0.1, Number(w) || 1)); const side = Math.round(Math.max(20, Math.min(60, 20 * Math.cbrt(w / 2))));
+    return { submitted_length_cm: side, submitted_width_cm: side, submitted_height_cm: side, submitted_weight_kg: w }; };
+  const list = Array.isArray(b.parcels) && b.parcels.length ? b.parcels.slice(0, 30) : [kg];
   const body = {
     collection_address: SHOP,
     delivery_address: { type: "residential", street_address: street, local_area: suburb || city, city, zone: PROV[s(b.province, 40)] || s(b.province, 40) || undefined, country: "ZA", code },
-    parcels: [{ submitted_length_cm: side, submitted_width_cm: side, submitted_height_cm: side, submitted_weight_kg: kg }],
+    parcels: list.map(box),
     declared_value: Math.max(0, Math.min(100000, Number(b.value) || 0)),
   };
   const tries = [   // keys made on portal.thecourierguy.co.za use api.portal.thecourierguy.co.za (Shiplogic, Bearer key)
