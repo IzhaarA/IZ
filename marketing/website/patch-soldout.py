@@ -38,6 +38,7 @@ SOLD_OUT = [
     # Tribal blankets
     "TRB-015-01", "TRB-015-03",               # Matlama Black/Scarlet and Maroon/Light Grey (27 Nov 2026; only Black/Light Grey left)
     "TRB-011",                                # Seannamarena, all colours (3 Dec 2026)
+    "WHS-001",                                # Plastic 2 Pipe Ndebele Whistle (7 Dec 2026)
     # Plastic beads
     "PBO-E61",                                # E61 Sweet Pink, 8mm Oval
     # Ndebele
