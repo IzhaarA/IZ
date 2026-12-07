@@ -39,6 +39,7 @@ Later full rebuilds: keep patch-promo.py + patch-gift.py + patch-offers.py (free
 WAITING (in the deploy folder, goes up with the 1 Dec upload): free gift over R1,000 continues after Black Friday; top bar shows 'Free gift on orders over R1,000' (patch-offers.py). so Google pages and feed show normal prices.
 
 Last upload: 18 Nov 2026 (deploy 6afd8a1933f212664ab55726): gift box layout fix on laptops.
+Before that: 7 Dec 2026 (deploy 6b165170d8e4fae7d21ad7b9): basket note says "Courier from R150" instead of the basket weight (patch-basket-courier.py, after the checkout patches).
 Before that: 6 Dec 2026 (deploy 6b157d7e58abb6bad9c5db43): shop collection only for steeltrunks (patch-collect-trunks.py, after the checkout patches).
 Before that: 6 Dec 2026 (deploy 6b152624f453447f09ffc82a): 1 blanket per big PAXI bag (patch-paxi-blankets.py).
 Before that: 4 Dec 2026 (deploy 6b125aef68eb91d8d051bb2a): courier for mink blankets priced as separate parcels on one waybill (patch-courier-parcels.py after patch-livecourier.py; courier-quote.mjs takes parcels[]).
