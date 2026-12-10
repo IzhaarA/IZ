@@ -11,10 +11,23 @@ const O = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
 // No "no" in the order file: take the next number from the website's counter (/api/next-order, the same one website
 // orders use, so numbers never clash) and save it into the order file, so running this again keeps the same number.
 if (O.quote) O.no = O.quote;
+// Guard against number clashes (10 Dec 2026: a hand-typed MWO-0076 clashed with a website order).
+// 1) A typed number must already have come from the website counter (not above its last number).
+// 2) A number belongs to one customer only: the ledger invoices/numbers.json remembers who has each number.
+if (O.no && !O.quote) {
+  const last = JSON.parse(require('child_process').execFileSync('curl', ['-sSf', '-m', '30', 'https://makkies.co.za/api/next-order'], { encoding: 'utf8' })).last;
+  if (+O.no.slice(4) > +last.slice(4)) throw new Error(`${O.no} has not been handed out by the website yet (last is ${last}). Leave "no" out of the order file so the next free number is taken.`);
+}
+const LEDGER = path.join(__dirname, '..', 'invoices', 'numbers.json');
+const ledger = fs.existsSync(LEDGER) ? JSON.parse(fs.readFileSync(LEDGER, 'utf8')) : {};
+const checkLedger = () => { if (O.quote) return;
+  if (ledger[O.no] && ledger[O.no] !== O.name) throw new Error(`${O.no} already belongs to ${ledger[O.no]}. Leave "no" out to take a new number.`);
+  ledger[O.no] = O.name; fs.writeFileSync(LEDGER, JSON.stringify(ledger, null, 1)); };
+if (O.no) checkLedger();
 if (!O.no) {
   const r = JSON.parse(require('child_process').execFileSync('curl', ['-sSf', '-m', '30', '-X', 'POST', 'https://makkies.co.za/api/next-order'], { encoding: 'utf8' }));
   if (!/^MWO-\d{4,}$/.test(r.no || '')) throw new Error('no order number from the website: ' + JSON.stringify(r));
-  O.no = r.no; fs.writeFileSync(process.argv[3], JSON.stringify(O, null, 1));
+  O.no = r.no; fs.writeFileSync(process.argv[3], JSON.stringify(O, null, 1)); checkLedger();
 }
 const FONTCSS = "@font-face {\n  font-family: 'DM Serif Display';\n  font-style: italic;\n  font-weight: 400;\n  font-display: swap;\n  src: url(FONTDIR/f1.woff2) format('woff2');\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: 'DM Serif Display';\n  font-style: normal;\n  font-weight: 400;\n  font-display: swap;\n  src: url(FONTDIR/f3.woff2) format('woff2');\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: 'Source Sans 3';\n  font-style: normal;\n  font-weight: 400;\n  font-display: swap;\n  src: url(FONTDIR/f10.woff2) format('woff2');\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: 'Source Sans 3';\n  font-style: normal;\n  font-weight: 700;\n  font-display: swap;\n  src: url(FONTDIR/f17.woff2) format('woff2');\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: 'Source Sans 3';\n  font-style: normal;\n  font-weight: 900;\n  font-display: swap;\n  src: url(FONTDIR/f24.woff2) format('woff2');\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: 'Space Mono';\n  font-style: normal;\n  font-weight: 700;\n  font-display: swap;\n  src: url(FONTDIR/f27.woff2) format('woff2');\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}".split('FONTDIR/').join('file://' + __dirname + '/fonts/');
 (async () => {

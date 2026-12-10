@@ -9,3 +9,8 @@ Makes invoices in the website's invoice style (same layout, logo, bank details a
    website orders use, so numbers never clash) and written into the order file. Only give "no" to redo an existing invoice.
    mode is paxi (website PAXI price), collect (free) or courier (give "delivery": rand amount). Items use option codes.
 3. `node make-invoice.cjs /tmp/site.html order.json` writes `../invoices/Invoice-<no>.pdf` and `.png` (that folder is not committed).
+
+## Order numbers (no clashes)
+- For a new invoice, leave `"no"` out of the order file. The next number is taken from the website counter (`/api/next-order`), the same counter website orders use.
+- A typed `"no"` is refused if the website has not handed it out yet.
+- `marketing/invoices/numbers.json` remembers which customer has each number. A number that already belongs to someone else is refused.
