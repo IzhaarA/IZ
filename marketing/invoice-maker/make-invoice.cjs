@@ -67,6 +67,8 @@ const FONTCSS = "@font-face {\n  font-family: 'DM Serif Display';\n  font-style:
 ${css}
       body{background:#fff;margin:0;padding:18px;font-family:'Source Sans 3',Segoe UI,Helvetica,Arial,sans-serif}
       .invoice{border:0;margin:0 auto;max-width:820px} .noprint{display:none!important}
+      /* saves ink: table headings without the black bar */
+      .invoice thead,.invoice thead tr,.invoice th{background:transparent!important;color:#1f1a17!important} .invoice th{border-bottom:1.5px solid #1f1a17!important}
       ${O.ink === 'low' ? `/* ink saver: white page, thin grey lines, black text, logo in greyscale */
       .invoice *,.invoice *::before,.invoice *::after{background:transparent!important;box-shadow:none!important}
       .invoice::before,.invoice::after{display:none!important} .invoice{border-top:0!important;background:#fff!important}
