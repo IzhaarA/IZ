@@ -66,13 +66,21 @@ const FONTCSS = "@font-face {\n  font-family: 'DM Serif Display';\n  font-style:
     document.documentElement.innerHTML = `<head><meta charset="utf-8"><style>${FONTCSS}
 ${css}
       body{background:#fff;margin:0;padding:18px;font-family:'Source Sans 3',Segoe UI,Helvetica,Arial,sans-serif}
-      .invoice{border:0;margin:0 auto;max-width:820px} .noprint{display:none!important}</style></head><body>${html}</body>`;
+      .invoice{border:0;margin:0 auto;max-width:820px} .noprint{display:none!important}
+      ${O.ink === 'low' ? `/* ink saver: white page, thin grey lines, black text, logo in greyscale */
+      .invoice *,.invoice *::before,.invoice *::after{background:transparent!important;box-shadow:none!important}
+      .invoice::before,.invoice::after{display:none!important} .invoice{border-top:0!important;background:#fff!important}
+      .invoice *{color:#000!important;border-color:#bbb!important}
+      .invoice img,.invoice svg{filter:grayscale(1)}
+      .invoice th{border-bottom:1.5px solid #000!important}
+      .invoice [class*=box],.invoice .ipay{border:1px solid #bbb!important}
+      .invoice [class*=status]{border:1px solid #000!important}` : ''}</style></head><body>${html}</body>`;
     return { no: so.no, tot, lines: so.lines.map(l => l.n + ' | ' + l.l + ' x' + l.q + ' = ' + l.t) };
   }, [FONTCSS, O]);
 
   console.log(JSON.stringify(info));
   await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(600);
-  const out = path.join(__dirname, '..', 'invoices', (O.quote ? 'Quote-' : 'Invoice-') + info.no);
+  const out = path.join(__dirname, '..', 'invoices', (O.quote ? 'Quote-' : 'Invoice-') + info.no + (O.inkSample ? '-lowink' : ''));
   // always one A4 page: long invoices are scaled down to fit (A4 printable height at 96dpi with these margins is about 1032px)
   const pageW = 794 - 2 * 37.8, pageH = 1123 - 2 * 45.4;
   const size = await p.evaluate(() => ({ w: document.documentElement.scrollWidth, h: document.documentElement.scrollHeight }));
