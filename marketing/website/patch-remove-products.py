@@ -6,9 +6,8 @@ REMOVE = {
     "MNK-013": "Beverly 1ply double bed size mink",
     "CZ-98190": "Opaque Dark Red Coral Sfinx (Czech beads, removed 9 Nov 2026)",
 }
-# TEMPORARILY OFF THE SITE (18 Nov 2026, owner's request): Cloudsoft Shawl "G" (GSH-) and Plain Chenille Throw "C" (CSH-).
-# To bring them back: empty this list and upload.
-HIDE_PREFIXES = ["GSH-", "CSH-"]
+# Product code prefixes to hide temporarily (Cloudsoft GSH- and Plain Chenille CSH- were hidden 18 Nov - 14 Dec 2026).
+HIDE_PREFIXES = []
 TEXT = [  # chat assistant wording that depends on the removed products
     ("<b>mink blankets</b> (from R375)", "<b>mink blankets</b> (from R395)"),
 ]

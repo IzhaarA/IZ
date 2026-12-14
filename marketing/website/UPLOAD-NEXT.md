@@ -6,8 +6,8 @@ WAITING: Google tag GTM-KK4T2JZF (Google Ads account 475-869-5333) on all pages 
 LIVE: Czech seed bead feed images (feed-img/, square, Google only) + Plaid Throw (SHW-014) photos restored (images/*.JPG uppercase, from the supplier). LIVE since 19 Nov 2026 (deploy 6afeb8b990b64b001e77b8f3).
 LIVE: Black Friday landing page /black-friday/ (make-seo-pages.py, only while SALE is on) + "See all deals" link in the sale banner. LIVE since 19 Nov 2026 (deploy 6afeb18eed6cccc962def814). Request indexing in Search Console. Removed automatically by the Dec 1 rebuild (then 302 to /).
 
-WAITING: Cloudsoft Shawl G (GSH-*) and Plain Chenille Throw C (CSH-*) TEMPORARILY off the site (HIDE_PREFIXES in patch-remove-products.py + 302s at the end of _redirects). LIVE since 18 Nov 2026 (deploy 6afd80713929aec8a9d2dd3a).
-To bring back: empty HIDE_PREFIXES, delete the TEMPORARY block in _redirects, rebuild and upload.
+WAITING (14 Dec 2026, not uploaded yet): Cloudsoft Shawls (GSH-001..007) and Plain Chenille Throws (CSH-*, 14 colours) BACK on the site. HIDE_PREFIXES emptied, TEMPORARY 302 block removed from _redirects, chat assistant points at the plain chenille again. The live page no longer had them, so they were rebuilt from category-ads-source/ads.json + instagram/source/ph photos (one square photo each, R175).
+(Hidden 18 Nov 2026, deploy 6afd80713929aec8a9d2dd3a.)
 
 LIVE since 19 Nov 2026 (deploy 6afebe3bac22755e116a1589): basket fixes (patch-basket.py): drawer scrolls as one with Checkout always on screen, quantity -/+ and Remove on the checkout summary, narrow phones no longer side-scroll.
 
