@@ -38,6 +38,7 @@ Later full rebuilds: keep patch-promo.py + patch-gift.py + patch-offers.py (free
 
 WAITING (in the deploy folder, goes up with the 1 Dec upload): free gift over R1,000 continues after Black Friday; top bar shows 'Free gift on orders over R1,000' (patch-offers.py). so Google pages and feed show normal prices.
 
+Before that: 14 Dec 2026 (deploy 6b1f87ab76819119a0fe8868): Matlama Black/Light Grey sold out, Black/Scarlet back in stock; Cerise Pink (CH-5009) back in stock (patch-soldout.py). Earlier try on 11 and 13 Dec was skipped by Netlify (account credit usage exceeded).
 Last upload: 18 Nov 2026 (deploy 6afd8a1933f212664ab55726): gift box layout fix on laptops.
 Before that: 7 Dec 2026 (deploy 6b16c76850faf5f826602b6e): Plastic 2 Pipe Ndebele Whistle (WHS-001) sold out (patch-soldout.py).
 Before that: 7 Dec 2026 (deploy 6b165170d8e4fae7d21ad7b9): basket note says "Courier from R150" instead of the basket weight (patch-basket-courier.py, after the checkout patches).
