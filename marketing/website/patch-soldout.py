@@ -44,6 +44,8 @@ SOLD_OUT = [
     # Kharetse (18 Dec 2026): only Black/Nat/Scarlet (12), Black/Yolk/Natural (08) and Yolk/Natural/Cobalt (01) left
     "TRB-019-02", "TRB-019-03", "TRB-019-04", "TRB-019-05", "TRB-019-06", "TRB-019-07",
     "TRB-019-09", "TRB-019-10", "TRB-019-11", "TRB-019-13", "TRB-019-14", "TRB-019-15", "TRB-019-16",
+    # Moshoeshoe (18 Dec 2026): only Black/Peacock/Natural (02), Scarlet/Cobalt/Blk/Brown (04), Brown/Cobalt/Yolk (08), Brown/Pink/Peacock (11) left
+    "TRB-026-01", "TRB-026-03", "TRB-026-05", "TRB-026-06", "TRB-026-07", "TRB-026-09", "TRB-026-10",
     "WHS-001",                                # Plastic 2 Pipe Ndebele Whistle (7 Dec 2026)
     # Plastic beads
     "PBO-E61",                                # E61 Sweet Pink, 8mm Oval
