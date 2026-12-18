@@ -52,6 +52,8 @@ SOLD_OUT = [
     "TRB-012-01", "TRB-012-02", "TRB-012-03", "TRB-012-04", "TRB-012-05", "TRB-012-06", "TRB-012-07", "TRB-012-08",
     "TRB-012-12", "TRB-012-13", "TRB-012-14", "TRB-012-15", "TRB-012-18", "TRB-012-20", "TRB-012-22", "TRB-012-23", "TRB-012-24",
     "WHS-001",                                # Plastic 2 Pipe Ndebele Whistle (7 Dec 2026)
+    # Lamberets (18 Dec 2026): only Maroon, Navy, Royal Blue, Emerald Green, Black and Pink left
+    "LMB-001", "LMB-003",                     # Bottle Green, Mustard
     # Plastic beads
     "PBO-E61",                                # E61 Sweet Pink, 8mm Oval
     # Ndebele
