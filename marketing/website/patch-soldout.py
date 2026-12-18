@@ -41,6 +41,7 @@ SOLD_OUT = [
     "TRB-024",                                # Mohodu, all colours (18 Dec 2026)
     "TRB-013", "TRB-017", "TRB-018",          # Morena, Linare, Pitseng, all colours (18 Dec 2026)
     "TRB-014",                                # Sefate, all colours (18 Dec 2026)
+    "TRB-016",                                # Motlatsi, all colours (18 Dec 2026)
     # Kharetse (18 Dec 2026): only Black/Nat/Scarlet (12), Black/Yolk/Natural (08) and Yolk/Natural/Cobalt (01) left
     "TRB-019-02", "TRB-019-03", "TRB-019-04", "TRB-019-05", "TRB-019-06", "TRB-019-07",
     "TRB-019-09", "TRB-019-10", "TRB-019-11", "TRB-019-13", "TRB-019-14", "TRB-019-15", "TRB-019-16",
