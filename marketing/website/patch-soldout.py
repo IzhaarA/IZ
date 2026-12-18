@@ -39,6 +39,7 @@ SOLD_OUT = [
     "TRB-015-02", "TRB-015-03",               # Matlama Black/Light Grey (10 Dec 2026) and Maroon/Light Grey (27 Nov 2026); Black/Scarlet back in stock 10 Dec
     "TRB-011",                                # Seannamarena, all colours (3 Dec 2026)
     "TRB-024",                                # Mohodu, all colours (18 Dec 2026)
+    "TRB-013", "TRB-017", "TRB-018",          # Morena, Linare, Pitseng, all colours (18 Dec 2026)
     "WHS-001",                                # Plastic 2 Pipe Ndebele Whistle (7 Dec 2026)
     # Plastic beads
     "PBO-E61",                                # E61 Sweet Pink, 8mm Oval
