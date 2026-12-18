@@ -69,6 +69,11 @@ def one(old, new, count=1):
     h = h.replace(old, new)
 
 LIST = "const SOLD_OUT = " + repr(SOLD_OUT).replace("'", '"') + ";   // sold-out product or option codes (see patch-soldout.py)\n"
+# in-stock options are listed before sold-out ones on the product page (safe to re-run)
+OPTS = "${p.variants.map((x, i) => `<button class=\"var ${x === v"
+if OPTS in h:
+    h = h.replace(OPTS, "${p.variants.map((x, i) => [x, i]).sort((a, b) => a[0].soldOut - b[0].soldOut).map(([x, i]) => `<button class=\"var ${x === v", 1)
+
 if "const SOLD_OUT = " in h:
     s = h.index("const SOLD_OUT = "); e = h.index("\n", s) + 1
     h = h[:s] + LIST + h[e:]

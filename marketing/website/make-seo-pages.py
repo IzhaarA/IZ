@@ -183,7 +183,7 @@ for p in P:
     imgs = [p['img']] + imgs
     show_opts = not (len(p['variants']) == 1 and p['variants'][0]['label'] in ('Standard', p['name']))
     rows = ''.join(f'<tr><td>{e(v["label"])}</td><td>{(f"<s>{money(v['was'])}</s> " if v.get('was') else "") + money(v["price"])}</td><td>{"<span class=so>Sold out</span>" if v["soldOut"] else "In stock"}</td></tr>'
-                   for v in p['variants'] if v.get('price') is not None) if show_opts else ''
+                   for v in sorted(p['variants'], key=lambda v: v['soldOut']) if v.get('price') is not None) if show_opts else ''
     size = p.get('size') or ''
     facts = ' · '.join(x for x in [('Size ' + size) if size else '', p['unit'] if p['unit'] not in ('unit', 'pair') else '', 'Code ' + p['id']] if x)
     cb, cld = crumbs([('Home', '/'), (p['group'], None), (cname(p['category']), CURL[p['category']]), (t, None)])
