@@ -48,6 +48,8 @@ const FONTCSS = "@font-face {\n  font-family: 'DM Serif Display';\n  font-style:
     let html = invoiceHTML(so, !!O.paid);
     if (O.paid) html = html.replace(/<div class="ipay">[\s\S]*?<\/div><\/div>|<div class="ipay">[\s\S]*?<\/p><\/div>/,     // paid: no bank details, just a thank-you line
       `<div class="ipay"><h4>Payment</h4><p><b>Paid in full by ${O.paid === true ? 'EFT' : O.paid}</b> into our FNB account. Reference ${so.no}. Thank you.</p></div>`);
+    if (!O.paid)                         // unpaid: ask cash depositors to cover the FNB cash deposit fee
+      html = html.replace(/(<p>Please send proof of payment to [^<]*<\/p>)/, '$1<p><b>Paying by cash deposit at an FNB ATM?</b> Please add 3% to cover the bank fee.</p>');
     if (!O.quote) {                      // invoice: optional billTo lines, no delivery row (mode "none"), extra note in the footer
       if (O.billTo) html = html.replace(/(<h4>Billed to<\/h4>)[\s\S]*?(<\/div>)/, `$1${O.billTo.map((x, i) => i ? x : '<b>' + x + '</b>').join('<br>')}${O.cell ? '<br>Cell ' + O.cell : ''}$2`);
       if (O.mode === 'none') html = html.replace(/<div class="ibox"><h4>(Collection|PAXI point|Deliver to)<\/h4>[\s\S]*?<\/div>/, '')
