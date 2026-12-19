@@ -36,7 +36,7 @@ SOLD_OUT = [
     "CZ-93140-11/0-L",                        # Opaque Dark Orange 11/0 loose
     "CZ-98170-8/0-S",                         # Opaque Red Coral Sfinx 8/0 strung (8/0 loose back 31 Oct)
     # Tribal blankets
-    "TRB-015-02", "TRB-015-03",               # Matlama Black/Light Grey (10 Dec 2026) and Maroon/Light Grey (27 Nov 2026); Black/Scarlet back in stock 10 Dec
+    "TRB-015",                                # Matlama, all colours (19 Dec 2026)
     "TRB-011",                                # Seannamarena, all colours (3 Dec 2026)
     "TRB-024",                                # Mohodu, all colours (18 Dec 2026)
     "TRB-013", "TRB-017", "TRB-018",          # Morena, Linare, Pitseng, all colours (18 Dec 2026)
