@@ -10,7 +10,7 @@ anchor = '<div class="hg-w"><div class="hg-chips" id="hgChips"></div></div>'
 if anchor not in s:
     raise SystemExit('category circles not found')
 BAR = ('<div class="holidaybar" id="holidaybar">\U0001F384 <b>Festive break:</b> we\'re closed from 30 December and back on 11 January. '
-       '<span>Order by <em>29 December</em> and we\'ll send your parcel before we close \U0001F64F\U0001F3FD</span></div>'
+       '<span>Order by <em>23 December</em> and we\'ll send your parcel before we close \U0001F64F\U0001F3FD</span></div>'
        '<script>if(Date.now()>=Date.parse("2027-01-11T00:00:00+02:00"))document.getElementById(\'holidaybar\').remove()</script>\n')
 s = s.replace(anchor, BAR + anchor, 1)
 CSS = ('.holidaybar{background:#0A5A33;color:#fff;text-align:center;padding:12px 16px;font-size:15px;line-height:1.5;border-radius:10px;max-width:1200px;margin:16px auto 0}'
