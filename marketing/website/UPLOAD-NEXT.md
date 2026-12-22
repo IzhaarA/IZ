@@ -1,5 +1,7 @@
 # Upload status
 
+WAITING: festive closing notice above the free-gift bar (patch-holiday.py): closed 30 Dec - back 11 Jan, order by 29 Dec. Hides itself on 11 Jan 2027.
+
 WAITING: Google tag GTM-KK4T2JZF (Google Ads account 475-869-5333) on all pages + add_to_cart/begin_checkout/purchase events (patch-gtag.py), privacy notice line. LIVE since 19 Nov 2026 (deploy 6afeacff76728373e4262552).
 
 
