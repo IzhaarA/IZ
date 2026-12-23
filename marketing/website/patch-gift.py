@@ -17,9 +17,9 @@ def sub(old, new):
 
 # gift choice inside the green "free gift" box (basket and checkout)
 sub("(left <= 0 ? `<div class=\"giftrow ok\">\\ud83c\\udf81 Your order gets ${SALE.giftName}!</div>`",
-    "(left <= 0 ? `<div class=\"giftrow ok\">\\ud83c\\udf81 Your order gets a free gift! <b class=\"gq\">Choose one:</b>${GIFTS.map((g, i) => `<label class=\"gopt\"><input type=\"radio\" name=\"giftpick\" value=\"${esc(g)}\" ${state.gift === g ? 'checked' : ''} onchange=\"state.gift=this.value;document.querySelectorAll('input[name=giftpick]').forEach(x=>x.checked=x.value===state.gift)\"><span class="gpic" style="background-image:url('${tn((byId[GIFT_PICS[g]] || {}).img || '')}')"></span>${esc(g)}</label>`).join('')}</div>`")
-sub("function saleRows(ls, sub, part) {", "const GIFTS = ['10 blanket pins', 'Beaded oval necklace (colour as available)'];
-const GIFT_PICS = {'10 blanket pins': 'PIN-001', 'Beaded oval necklace (colour as available)': 'PBN-E29'};\nfunction saleRows(ls, sub, part) {")
+    "(left <= 0 ? `<div class=\"giftrow ok\">\\ud83c\\udf81 Your order gets a free gift! ${GIFTS.length===1&&!state.gift?((state.gift=GIFTS[0]),''):''}<b class=\"gq\">${GIFTS.length===1?'Your gift:':'Choose one:'}</b>${GIFTS.map((g, i) => `<label class=\"gopt\"><input type=\"radio\" name=\"giftpick\" value=\"${esc(g)}\" ${state.gift === g ? 'checked' : ''} onchange=\"state.gift=this.value;document.querySelectorAll('input[name=giftpick]').forEach(x=>x.checked=x.value===state.gift)\"><span class="gpic" style="background-image:url('${tn((byId[GIFT_PICS[g]] || {}).img || '')}')"></span>${esc(g)}</label>`).join('')}</div>`")
+sub("function saleRows(ls, sub, part) {", "const GIFTS = ['10 blanket pins'];  // oval necklaces sold out 23 Dec 2026
+const GIFT_PICS = {'10 blanket pins': 'PIN-001'};\nfunction saleRows(ls, sub, part) {")
 # order message: say which gift
 sub("FREE GIFT: yes (Black Friday, order over R' + SALE.gift + ')'",
     "FREE GIFT: ' + (state.gift || 'not chosen') + ' (Black Friday, order over R' + SALE.gift + ')'")
