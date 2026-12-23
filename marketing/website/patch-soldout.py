@@ -6,6 +6,28 @@ an option code (e.g. CH-5009-02) marks only that option. Find codes on the produ
 import sys
 
 SOLD_OUT = [
+    # Oval necklaces, all colours (23 Dec 2026)
+    "PBN-E17",
+    "PBN-E37",
+    "PBN-E09",
+    "PBN-04",
+    "PBN-05",
+    "PBN-E66CL",
+    "PBN-07",
+    "PBN-08",
+    "PBN-E78",
+    "PBN-E77",
+    "PBN-E68CL",
+    "PBN-E66",
+    "PBN-13",
+    "PBN-E36",
+    "PBN-E61",
+    "PBN-E67CL",
+    "PBN-E23",
+    "PBN-E64",
+    "PBN-E06",
+    "PBN-E15",
+    "PBN-E29",
     # CH-5009 Cerise Pink: back in stock 11 Dec 2026
     "CH-44-8/0",     # Opaque Light Green 44, size 8/0
     "CH-5003-6/0",   # Pearly White 5003, size 6/0
