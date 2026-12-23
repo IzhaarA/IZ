@@ -13,7 +13,7 @@ s = re.sub(r'\.holidaybar\{.*?\n', '', s)
 s = re.sub(r'<script id="holidaypop">.*?</script>\n', '', s, flags=re.S)
 
 END = '2027-01-11T00:00:00+02:00'
-MSG = ('Orders placed after <em>23 December</em> will only be sent out on <em>11 January</em>, '
+MSG = ('Orders placed after <em>23 December 2026</em> will only be sent out on <em>11 January 2027</em>, '
        'as our dispatch is closed over the festive period.')
 
 anchor = '<div class="hg-w"><div class="hg-chips" id="hgChips"></div></div>'
