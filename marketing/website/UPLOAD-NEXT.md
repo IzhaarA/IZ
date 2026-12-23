@@ -1,6 +1,6 @@
 # Upload status
 
-WAITING: wording "sent out after 11 January 2027" (was "on"). Previously LIVE since 23 Dec 2026 (deploy 6b2bbe97505e82664a15599d): festive notice says orders after 23 December are sent on 11 January, plus a pop-up at checkout before paying (card, EFT or WhatsApp). Previously LIVE since 22 Dec 2026 (deploy 6b2a9bc9b6c545a99f95d371): festive closing notice on the home page just above the round category pictures (patch-holiday.py): closed 30 Dec - back 11 Jan, order by 29 Dec. Hides itself on 11 Jan 2027.
+LIVE since 23 Dec 2026 (deploy 6b2bc00fe8468379f6be4c65): wording "sent out after 11 January 2027". Previously LIVE since 23 Dec 2026 (deploy 6b2bbe97505e82664a15599d): festive notice says orders after 23 December are sent on 11 January, plus a pop-up at checkout before paying (card, EFT or WhatsApp). Previously LIVE since 22 Dec 2026 (deploy 6b2a9bc9b6c545a99f95d371): festive closing notice on the home page just above the round category pictures (patch-holiday.py): closed 30 Dec - back 11 Jan, order by 29 Dec. Hides itself on 11 Jan 2027.
 
 WAITING: Google tag GTM-KK4T2JZF (Google Ads account 475-869-5333) on all pages + add_to_cart/begin_checkout/purchase events (patch-gtag.py), privacy notice line. LIVE since 19 Nov 2026 (deploy 6afeacff76728373e4262552).
 
